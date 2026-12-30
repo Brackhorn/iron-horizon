@@ -35,13 +35,13 @@ jobs:
         run: |
           set -o pipefail
           # The newest published (not draft) hearth-sdk-linux release that has the .deb (REST, so drafts are skipped).
-          tag="$(gh api 'repos/Hearth-Organization/hearth-engine/releases?per_page=40' \
+          tag="$(gh api 'repos/Brackhorn/hearth-engine/releases?per_page=40' \
                  --jq '[.[] | select(.draft == false) | select(.tag_name | startswith("hearth-sdk-linux-"))
                         | select([.assets[].name] | any(endswith(".deb")))][0].tag_name' 2>&1)" \
             || { echo "::error title=Hearth Engine::could not list the engine's releases: $tag"; exit 1; }
           if [ -z "$tag" ] || [ "$tag" = "null" ]; then echo "::error title=Hearth Engine::no published release with a .deb"; exit 1; fi
           echo "::notice title=Hearth Engine::using $tag"
-          gh release download "$tag" --repo Hearth-Organization/hearth-engine --pattern '*.deb' --dir /tmp/hearth 2>&1 | tail -5 \
+          gh release download "$tag" --repo Brackhorn/hearth-engine --pattern '*.deb' --dir /tmp/hearth 2>&1 | tail -5 \
             || { echo "::error title=Hearth Engine::download of $tag failed"; exit 1; }
           sudo apt-get update -qq 2>&1 | tail -3 || true
           sudo apt-get install -y -qq ninja-build clang cmake /tmp/hearth/*.deb > /tmp/apt.log 2>&1 \
