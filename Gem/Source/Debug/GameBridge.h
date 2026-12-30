@@ -1,4 +1,4 @@
-// A small file bridge into the running game, so Claude can take screenshots and film test drives on the owner's PC
+// A small file bridge into the running game, for taking screenshots and filming test drives on the owner's PC
 // (the same bridge Noclip Protocol has). Requests in <project>/user/ClaudeBridge/game_inbox/*.json, answers in
 // game_outbox/. Each request carries the token from game_session.json (new every run). Ops:
 //   {"op":"console","command":"..."}        run a console command (ih_view, ih_speed, ih_goto, ...)
